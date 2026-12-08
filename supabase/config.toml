@@ -1,0 +1,2 @@
+[functions.storage-operations]
+verify_jwt = false

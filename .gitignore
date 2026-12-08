@@ -1,0 +1,42 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Builds
+dist/
+build/
+.expo/
+web-build/
+android/
+ios/
+
+# Environment Variables and secrets
+.env
+.env.local
+.env.*.local
+functions/.env.*
+serviceAccountKey.json
+*.pem
+
+# Firebase cache & logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+functions/lib/
+
+# Supabase local temp state
+supabase/.temp/
+
+# IDE and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

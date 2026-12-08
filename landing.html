@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --surface: #fffefa;
+      --ink: #172a3d;
+      --muted: #64716e;
+      --line: #dedfd5;
+      --sage: #dce5d8;
+      --sage-strong: #486758;
+      --coral: #c76b52;
+      --coral-dark: #9e4e3b;
+      --shadow: 0 24px 70px rgba(27, 47, 55, .12);
+      --soft-shadow: 0 12px 35px rgba(27, 47, 55, .08);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #111a20;
+      --surface: #18252b;
+      --ink: #edf2eb;
+      --muted: #a7b5ad;
+      --line: #33423f;
+      --sage: #263b36;
+      --sage-strong: #bdd2c1;
+      --coral: #ed9b7e;
+      --coral-dark: #f2ad93;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+      --soft-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #111a20;
+        --surface: #18252b;
+        --ink: #edf2eb;
+        --muted: #a7b5ad;
+        --line: #33423f;
+        --sage: #263b36;
+        --sage-strong: #bdd2c1;
+        --coral: #ed9b7e;
+        --coral-dark: #f2ad93;
+        --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+        --soft-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 86% 9%, rgba(220, 229, 216, .62), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 1rem;
+      left: 1rem;
+      padding: .7rem 1rem;
+      border-radius: .6rem;
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      font-size: .79rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50% 50% 46% 54%;
+      background: var(--sage);
+      color: var(--sage-strong);
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--ink); }
+    .theme-toggle {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--coral); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(2.5rem, 7vw, 6.5rem);
+      min-height: 650px;
+      padding-block: 5rem 5.5rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin: 0 0 1.25rem;
+      color: var(--sage-strong);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: var(--coral);
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin-bottom: 1.25rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    }
+    .hero-copy strong { color: var(--ink); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+    .buy-button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      padding: .85rem 1.3rem .85rem 1.5rem;
+      border: 1px solid var(--coral);
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fffdf8;
+      cursor: pointer;
+      font-size: .97rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .buy-button:hover {
+      transform: translateY(-2px);
+      background: var(--coral-dark);
+      box-shadow: 0 10px 24px rgba(158, 78, 59, .2);
+    }
+    .button-price {
+      padding-left: 1rem;
+      border-left: 1px solid rgba(255, 255, 255, .46);
+      white-space: nowrap;
+    }
+    .quiet-link {
+      padding: .65rem .25rem;
+      color: var(--muted);
+      font-size: .93rem;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .quiet-link:hover { color: var(--ink); }
+    .proof-line {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin: 1.15rem 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .proof-line .spark { color: var(--coral); font-size: 1rem; }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 490px;
+      place-items: center;
+      isolation: isolate;
+    }
+    .art::before {
+      position: absolute;
+      z-index: -1;
+      width: min(90%, 420px);
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      content: "";
+    }
+    .art::after {
+      position: absolute;
+      z-index: -1;
+      width: 68%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--sage);
+      content: "";
+      opacity: .8;
+    }
+    .cover-frame {
+      position: relative;
+      width: min(61%, 300px);
+      transform: rotate(3deg);
+      filter: drop-shadow(16px 25px 20px rgba(27, 47, 55, .22));
+      transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+    }
+    .cover-frame:hover { transform: rotate(0) translateY(-6px); }
+    .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 8px solid var(--surface);
+      border-radius: 5px;
+      background: var(--surface);
+    }
+    .orbit-note {
+      position: absolute;
+      right: -1%;
+      bottom: 17%;
+      max-width: 168px;
+      padding: .85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 4px 14px 14px 14px;
+      background: var(--surface);
+      box-shadow: var(--soft-shadow);
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .96rem;
+      line-height: 1.35;
+      transform: rotate(-4deg);
+    }
+    .orbit-note strong { display: block; color: var(--ink); font-size: 1.02rem; }
+    .orbit-dot {
+      position: absolute;
+      top: 15%;
+      left: 9%;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--coral);
+      font-size: 1.3rem;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .ticker-inner {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vw, 3.8rem);
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .ticker-inner span { white-space: nowrap; }
+    .ticker-inner span::before { margin-right: .8rem; color: var(--coral); content: "✳"; }
+
+    .section { padding-block: clamp(5rem, 9vw, 8rem); }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 360px);
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .section-heading h2 {
+      max-width: 680px;
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 4.7vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+    .section-heading > p { margin-bottom: .2rem; color: var(--muted); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .feature-card {
+      min-height: 240px;
+      padding: 1.65rem;
+      border: 1px solid var(--line);
+      border-radius: 5px 22px 5px 22px;
+      background: var(--surface);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--soft-shadow); }
+    .feature-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 2.2rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--sage-strong);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+    }
+    .feature-card h3 { margin-bottom: .5rem; font-size: 1.1rem; letter-spacing: -.02em; }
+    .feature-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+    .feature-card:nth-child(2) .feature-icon { background: #f4e3d8; color: var(--coral-dark); }
+    .feature-card:nth-child(3) .feature-icon { background: #e4e2ed; color: #5d5a78; }
+
+    .inside {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: clamp(3rem, 8vw, 7rem);
+      padding: clamp(2rem, 6vw, 5rem);
+      border-radius: 8px 36px 8px 36px;
+      background: var(--sage);
+      color: #172a3d;
+    }
+    .inside .eyebrow { color: #486758; }
+    .inside h2 {
+      margin-bottom: 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+    }
+    .inside-copy { max-width: 440px; margin-bottom: 1.4rem; color: #4f625b; }
+    .inside .quiet-link { color: #365447; }
+    .inside-list { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+    .inside-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(72, 103, 88, .2);
+    }
+    .inside-list li:last-child { border-bottom: 0; }
+    .step-number {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(72, 103, 88, .4);
+      border-radius: 50%;
+      color: #365447;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .9rem;
+    }
+    .inside-list strong { display: block; margin: .1rem 0 .15rem; }
+    .inside-list span:last-child { color: #4f625b; font-size: .91rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .step { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    .step-label {
+      display: block;
+      margin-bottom: 1.25rem;
+      color: var(--coral-dark);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .step h3 { margin-bottom: .5rem; font-size: 1.15rem; }
+    .step p { max-width: 300px; margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.5rem, 8vw, 6rem) 2rem;
+      border: 1px solid var(--line);
+      border-radius: 8px 34px 8px 34px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(220, 229, 216, .75), transparent 46%),
+        var(--surface);
+      text-align: center;
+    }
+    .closing h2 {
+      max-width: 660px;
+      margin: 0 auto 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      font-weight: 500;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+    }
+    .closing > p { max-width: 490px; margin: 0 auto 1.7rem; color: var(--muted); }
+    .closing .actions { justify-content: center; }
+    .review-note { margin: 1.35rem 0 0; color: var(--muted); font-size: .8rem; }
+    .waitlist {
+      width: min(500px, 100%);
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .waitlist label { display: block; margin-bottom: .65rem; color: var(--ink); font-size: .88rem; font-weight: 700; }
+    .waitlist-row { display: flex; gap: .6rem; }
+    .waitlist input {
+      min-width: 0;
+      min-height: 48px;
+      flex: 1;
+      padding: .7rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .waitlist input::placeholder { color: var(--muted); }
+    .waitlist button {
+      min-height: 48px;
+      padding: .65rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: .87rem;
+      font-weight: 700;
+    }
+    .waitlist button:hover { opacity: .86; }
+    .waitlist-message { min-height: 1.4em; margin: .65rem 0 0; color: var(--muted); font-size: .82rem; }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer p { margin: 0; }
+    .footer-title { color: var(--ink); font-weight: 750; letter-spacing: .05em; }
+
+    .reveal { opacity: 1; transform: none; }
+    .js-enabled .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .js-enabled .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .js-enabled .reveal { opacity: 1; transform: none; }
+    }
+    html[data-gumroad-launched] form[data-gumroad-waitlist] { display: none !important; }
+
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .topbar { min-height: 70px; }
+      .nav { gap: 1rem; }
+      .nav a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 1rem; min-height: auto; padding-block: 4rem 3.5rem; }
+      .hero-copy { max-width: 600px; }
+      .art { min-height: 390px; margin-top: .5rem; }
+      .cover-frame { width: min(52%, 250px); }
+      .orbit-note { right: 3%; bottom: 12%; }
+      .ticker-inner { justify-content: flex-start; overflow-x: auto; padding-inline: 1rem; }
+      .section-heading { grid-template-columns: 1fr; gap: 1rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .feature-icon { margin-bottom: 1.3rem; }
+      .inside { grid-template-columns: 1fr; gap: 2rem; }
+      .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 440px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { font-size: .68rem; }
+      h1 { font-size: clamp(2.7rem, 15vw, 4rem); }
+      .art { min-height: 340px; }
+      .orbit-note { right: 0; bottom: 8%; max-width: 142px; font-size: .85rem; }
+      .orbit-dot { top: 12%; left: 2%; width: 48px; height: 48px; }
+      .inside { padding: 1.5rem; }
+      .waitlist-row { flex-direction: column; }
+      .waitlist button { width: 100%; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Budgeting made practical, home">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span>Money, in order</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#inside">What's inside</a>
+      <a href="#how-it-works">How it works</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="top" aria-labelledby="hero-title">
+      <div class="reveal">
+        <p class="eyebrow">A little more clarity, every month</p>
+        <h1 id="hero-title">Make room for the things that matter.</h1>
+        <p class="hero-copy">
+          Meet <strong data-gumroad-field="name">Budget Planner Templates</strong> — a thoughtful,
+          practical guide to turning money goals into a plan you can actually follow.
+        </p>
+        <div class="actions">
+          <button class="buy-button" type="button" data-gumroad-action="buy">
+            <span>Get the planner</span>
+            <span class="button-price" data-gumroad-field="price">$3</span>
+          </button>
+          <a class="quiet-link" href="#inside">Take a closer look ↓</a>
+        </div>
+        <p class="proof-line">
+          <span class="spark" aria-hidden="true">✦</span>
+          <span data-gumroad-field="rating">Be the first to review</span>
+          <span aria-hidden="true">·</span>
+          <span data-gumroad-field="review-count">No reviews yet</span>
+        </p>
+      </div>
+
+      <div class="art reveal" aria-label="Product preview">
+        <span class="orbit-dot" aria-hidden="true">✳</span>
+        <div class="cover-frame">
+          <img
+            class="cover"
+            src="https://public-files.gumroad.com/etq5y4xjumlcxbj98gtacbzxdvqe"
+            alt="Budget Planner Templates cover featuring a Savings Challenge worksheet"
+            width="720"
+            height="1006">
+        </div>
+        <div class="orbit-note"><strong>Small steps.</strong> More intentional money days.</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Product highlights">
+      <div class="shell ticker-inner">
+        <span>Start with your goals</span>
+        <span>Make a plan that feels doable</span>
+        <span>Build a habit that lasts</span>
+      </div>
+    </div>
+
+    <section class="shell section" aria-labelledby="why-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">A plan, not a pressure</p>
+          <h2 id="why-title">Budgeting can feel simpler than you think.</h2>
+        </div>
+        <p>No complicated systems or perfect spreadsheets. Just a clear place to begin, and a steady way to keep going.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-icon" aria-hidden="true">◎</span>
+          <h3>See what matters to you</h3>
+          <p>Give your goals a name and a place on the page, so your next money decision has a little more direction.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon" aria-hidden="true">↗</span>
+          <h3>Make progress visible</h3>
+          <p>Use a simple savings challenge to turn a distant target into small, satisfying steps you can track.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon" aria-hidden="true">⌁</span>
+          <h3>Find a rhythm that sticks</h3>
+          <p>Build a repeatable check-in that helps you notice what is working and adjust without starting over.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="inside" aria-labelledby="inside-title">
+      <div class="inside reveal">
+        <div>
+          <p class="eyebrow">Inside the planner</p>
+          <h2 id="inside-title">A useful guide, from first goal to next step.</h2>
+          <p class="inside-copy">
+            <span data-gumroad-field="name">Budget Planner Templates</span> is a digital book with seven sections
+            to help you approach your budget with intention, one practical step at a time.
+          </p>
+          <a class="quiet-link" href="#get-started">Ready to make a plan? ↓</a>
+        </div>
+        <ol class="inside-list">
+          <li>
+            <span class="step-number">01</span>
+            <span><strong>Set a meaningful goal</strong><span>Start with what you want your money to make possible.</span></span>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <span><strong>Break it into steps</strong><span>Make saving feel manageable with a challenge you can follow.</span></span>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <span><strong>Keep checking in</strong><span>Track progress, celebrate movement, and refine your plan as life changes.</span></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell section" id="how-it-works" aria-labelledby="steps-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">Keep it uncomplicated</p>
+          <h2 id="steps-title">Three gentle steps to get started.</h2>
+        </div>
+        <p>Use the guide at your own pace. Your budget should work for your life—not the other way around.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-label">Step 01</span>
+          <h3>Choose one goal</h3>
+          <p>Pick something specific that would make you feel more secure, prepared, or free.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-label">Step 02</span>
+          <h3>Give it a plan</h3>
+          <p>Use the book's prompts and savings challenge to decide on a first small action.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-label">Step 03</span>
+          <h3>Keep your momentum</h3>
+          <p>Check in, make adjustments, and let consistent progress do its work over time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="get-started" aria-labelledby="closing-title">
+      <div class="closing reveal">
+        <p class="eyebrow">Your next money move can be a small one</p>
+        <h2 id="closing-title">A clearer plan starts right here.</h2>
+        <p>Get the digital planner and give your goals a practical place to begin.</p>
+        <div class="actions">
+          <button class="buy-button" type="button" data-gumroad-action="buy">
+            <span>Get <span data-gumroad-field="name">Budget Planner Templates</span></span>
+            <span class="button-price" data-gumroad-field="price">$3</span>
+          </button>
+        </div>
+        <p class="review-note">
+          <span data-gumroad-field="rating">Be the first to review</span>
+          <span aria-hidden="true"> · </span>
+          <span data-gumroad-field="review-count">No reviews yet</span>
+        </p>
+        <form class="waitlist" data-gumroad-waitlist>
+          <label for="waitlist-email">Not open just yet? Get a note when it is.</label>
+          <div class="waitlist-row">
+            <input id="waitlist-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+            <button type="submit">Notify me</button>
+          </div>
+          <p class="waitlist-message" data-gumroad-waitlist-message aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p class="footer-title">Money, in order</p>
+    <p>Thoughtful tools for a more intentional money life.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var icon = document.getElementById("theme-icon");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        var dark = theme === "dark";
+        toggle.setAttribute("aria-pressed", String(dark));
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        icon.textContent = dark ? "☀" : "☾";
+      }
+
+      setTheme(prefersDark ? "dark" : "light");
+      toggle.addEventListener("click", function () {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("js-enabled");
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(function (element) {
+          observer.observe(element);
+        });
+      }
+    }());
+  </script>
+</body>
+</html>

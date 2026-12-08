@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "cloudai-web"
+  },
+  "targets": {
+    "cloudai-web": {
+      "hosting": {
+        "legacy": [
+          "cloudai-web"
+        ],
+        "professional": [
+          "cloudmind-ai"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+import { Clock } from 'lucide-react';
+import { useFiles } from '@/context/FileContext';
+import { FileCard } from '@/components/files/FileCard';
+import { ShareModal } from '@/components/modals/ShareModal';
+import { FileItem } from '@cloudmind/shared';
+
+export const RecentFilesPage: React.FC = () => {
+  const { files } = useFiles();
+  const [sharingFile, setSharingFile] = useState<FileItem | null>(null);
+
+  const recentFiles = files
+    .filter(f => !f.isDeleted)
+    .sort((a, b) => b.updatedAt - a.updatedAt);
+
+  return (
+    <div className="space-y-6 animate-in fade-in pb-12">
+      <div className="flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <Clock className="w-5 h-5" />
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
+            Recent Files
+          </h2>
+          <p className="text-xs text-slate-500">
+            Files uploaded or modified recently across your folders
+          </p>
+        </div>
+      </div>
+
+      {recentFiles.length === 0 ? (
+        <div className="p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
+          No recent activity found.
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+          {recentFiles.map((file) => (
+            <FileCard key={file.id} file={file} onShare={(f) => setSharingFile(f)} />
+          ))}
+        </div>
+      )}
+
+      <ShareModal
+        file={sharingFile}
+        isOpen={Boolean(sharingFile)}
+        onClose={() => setSharingFile(null)}
+      />
+    </div>
+  );
+};

@@ -4,10 +4,8 @@ import {
   FileText,
   Image as ImageIcon,
   Film,
-  Music,
   FolderArchive,
   AlertTriangle,
-  Sparkles,
   Trash2
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';

@@ -92,7 +92,7 @@ export const TrashPage: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {trashedFiles.map((file) => (
-                <tr key={file.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-850/50 transition-colors">
+                <tr key={file.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
                   <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2.5">
                     <FileText className="w-4 h-4 text-slate-400" />
                     <span>{file.name}</span>
@@ -157,7 +157,7 @@ export const TrashPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {trashedFolders.map((folder) => (
-                  <tr key={folder.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-850/50 transition-colors">
+                  <tr key={folder.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
                       <span className="inline-flex items-center gap-2.5">
                         <Folder className="w-4 h-4 text-slate-400" />

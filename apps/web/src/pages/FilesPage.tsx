@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import {
-  Folder,
   FolderOpen,
   LayoutGrid,
   List,
-  Filter,
   ArrowUpDown,
   ChevronRight,
   Upload,
@@ -12,8 +10,7 @@ import {
   Star,
   Trash2,
   Download,
-  X,
-  CheckSquare
+  X
 } from 'lucide-react';
 import { useFiles } from '@/context/FileContext';
 import { useNotifications } from '@/context/NotificationContext';
@@ -21,6 +18,7 @@ import { FileCard } from '@/components/files/FileCard';
 import { FolderCard } from '@/components/files/FolderCard';
 import { ShareModal } from '@/components/modals/ShareModal';
 import { MoveFileModal } from '@/components/modals/MoveFileModal';
+import { triggerBrowserDownload } from '@/lib/downloadFile';
 import { FileItem, FileCategory } from '@cloudmind/shared';
 
 interface FilesPageProps {
@@ -134,21 +132,22 @@ export const FilesPage: React.FC<FilesPageProps> = ({ onOpenUpload, onOpenCreate
   const handleBatchDownload = async () => {
     const targetFiles = displayFiles.filter(f => selectedFileIds.has(f.id));
     if (!targetFiles.length) return;
-    showSuccess(`Initiating download for ${targetFiles.length} file${targetFiles.length > 1 ? 's' : ''}...`);
+    let downloaded = 0;
     for (const f of targetFiles) {
       try {
-        const url = await getFileDownloadUrl(f);
+        const url = await getFileDownloadUrl(f, false);
         if (url) {
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = f.name;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+          await triggerBrowserDownload(url, f.name);
+          downloaded += 1;
         }
       } catch (err) {
         console.error('Download error for', f.name, err);
       }
+    }
+    if (downloaded > 0) {
+      showSuccess(`Downloaded ${downloaded} file${downloaded > 1 ? 's' : ''} to your device.`);
+    } else {
+      showError('Could not download the selected files.');
     }
     setSelectedFileIds(new Set());
   };

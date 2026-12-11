@@ -16,13 +16,13 @@ import {
   Archive,
   Music,
   Video,
-  File,
   Copy,
   Check
 } from 'lucide-react';
 import { useFiles } from '@/context/FileContext';
 import { useNotifications } from '@/context/NotificationContext';
 import { formatBytes, formatDate, isImageFile } from '@cloudmind/shared';
+import { triggerBrowserDownload } from '@/lib/downloadFile';
 
 export const FilePreviewModal: React.FC = () => {
   const {
@@ -117,15 +117,18 @@ export const FilePreviewModal: React.FC = () => {
   const downloadUrl = downloadResult?.fileId === file.id ? downloadResult.url : undefined;
   const downloadError = downloadResult?.fileId === file.id ? downloadResult.error : undefined;
 
-  const handleDownload = () => {
-    if (downloadUrl) {
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = file.name;
-      link.click();
-      showSuccess('Download started.');
-    } else {
-      window.alert(downloadError || `No download URL is available for ${file.name}.`);
+  const handleDownload = async () => {
+    try {
+      const url = await getFileDownloadUrl(file, false);
+      if (!url) {
+        window.alert(downloadError || `No download URL is available for ${file.name}.`);
+        return;
+      }
+      await triggerBrowserDownload(url, file.name);
+      showSuccess(`Downloaded "${file.name}" to your device.`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Could not download this file.';
+      window.alert(`Download failed: ${message}`);
     }
   };
 
@@ -187,7 +190,7 @@ export const FilePreviewModal: React.FC = () => {
             </button>
 
             <button
-              onClick={handleDownload}
+              onClick={() => void handleDownload()}
               className="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               title="Download file"
             >
@@ -310,7 +313,14 @@ export const FilePreviewModal: React.FC = () => {
           )}
 
           {/* 5. In-Browser Text & Code Preview */}
-          {textContent !== null && (
+          {isTextLoading && (
+            <div className="flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+              <div className="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
+              <p className="text-xs font-medium">Loading text preview...</p>
+            </div>
+          )}
+
+          {!isTextLoading && textContent !== null && (
             <div className="w-full h-full flex flex-col bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden shadow-xl animate-in fade-in">
               <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                 <span className="text-xs font-mono text-slate-300 font-semibold truncate">{file.name}</span>
@@ -335,7 +345,7 @@ export const FilePreviewModal: React.FC = () => {
           )}
 
           {/* 6. Document / Binary Fallback */}
-          {!isImage && file.category !== 'pdf' && file.category !== 'video' && file.category !== 'audio' && textContent === null && (
+          {!isImage && file.category !== 'pdf' && file.category !== 'video' && file.category !== 'audio' && !isTextLoading && textContent === null && (
             <div className="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl max-w-lg w-full text-center flex flex-col items-center">
               <div className={`w-18 h-18 rounded-2xl flex items-center justify-center mb-4 ${getCategoryBg(file.category)} shadow-xs`}>
                 {getCategoryIcon(file.category)}
@@ -348,7 +358,7 @@ export const FilePreviewModal: React.FC = () => {
               </p>
 
               {/* Metadata Details */}
-              <div className="w-full text-left space-y-2.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <div className="w-full text-left space-y-2.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 mb-6">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-slate-400">
                     <HardDrive className="w-3.5 h-3.5" /> File Size

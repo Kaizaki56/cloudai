@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  X, Sparkles, Search, FileText, ArrowRight, RefreshCw,
+  X, Sparkles, Search, FileText, RefreshCw,
   Image as ImageIcon, Video, Music, FileSpreadsheet, FileCode,
   Archive, File, FolderOpen, ExternalLink, Tag
 } from 'lucide-react';
@@ -257,7 +257,7 @@ export const AiSearchModal: React.FC<AiSearchModalProps> = ({ isOpen, onClose })
           )}
 
           {/* Result cards */}
-          {!isSearching && results.map((file, index) => {
+          {!isSearching && results.map((file) => {
             const meta = getCategoryMeta(file.category);
             return (
               <div

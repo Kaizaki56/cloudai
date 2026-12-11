@@ -49,7 +49,7 @@ export const SharedWithMePage: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {sharedFiles.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-850/50 transition-colors">
+                <tr key={item.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
                   <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2.5">
                     <FileText className="w-4 h-4 text-blue-500" />
                     <span>{item.fileName}</span>

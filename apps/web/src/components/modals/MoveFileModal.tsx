@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Folder, FolderOpen, X, ArrowRight } from 'lucide-react';
 import { FileItem } from '@cloudmind/shared';
 import { useFiles } from '@/context/FileContext';
@@ -15,6 +15,12 @@ export const MoveFileModal: React.FC<MoveFileModalProps> = ({ file, isOpen, onCl
   const { showSuccess, showError } = useNotifications();
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(file?.folderId ?? null);
   const [isMoving, setIsMoving] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && file) {
+      setSelectedFolderId(file.folderId ?? null);
+    }
+  }, [isOpen, file]);
 
   if (!isOpen || !file) return null;
 

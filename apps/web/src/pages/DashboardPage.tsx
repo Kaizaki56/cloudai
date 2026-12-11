@@ -4,7 +4,6 @@ import {
   FileText,
   Image as ImageIcon,
   Film,
-  Music,
   FolderArchive,
   ArrowUpRight,
   Sparkles,
@@ -32,6 +31,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onOpenUpload, onOp
   const [sharingFile, setSharingFile] = useState<FileItem | null>(null);
 
   const activeFiles = files.filter(f => !f.isDeleted);
+  const activeFolders = folders.filter(f => !f.isDeleted && f.parentFolderId === null);
   const recentFiles = [...activeFiles].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
   const starredFiles = activeFiles.filter(f => f.isStarred).slice(0, 4);
 
@@ -41,7 +41,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onOpenUpload, onOp
   const quota = userProfile?.storageQuota || 5 * 1024 * 1024 * 1024;
   const storage = getStorageUsage(used, quota);
   const remaining = storage.remaining;
-  const percentage = storage.displayPercentage;
 
   // Category breakdown — only active files
   const stats = {
@@ -189,7 +188,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onOpenUpload, onOp
       </div>
 
       {/* Folders Section */}
-      {folders.length > 0 && (
+      {activeFolders.length > 0 && (
         <section>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">
@@ -197,7 +196,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onOpenUpload, onOp
             </h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {folders.map((folder) => (
+            {activeFolders.map((folder) => (
               <FolderCard
                 key={folder.id}
                 folder={folder}

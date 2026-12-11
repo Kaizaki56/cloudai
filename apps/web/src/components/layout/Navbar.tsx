@@ -12,7 +12,6 @@ import {
   LogOut,
   Menu,
   ChevronDown,
-  Check,
   X,
   CheckCheck,
   Share2,
@@ -290,7 +289,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         key={notif.id}
                         className={`p-3.5 sm:p-4 rounded-2xl transition-all flex items-start gap-3.5 relative group border ${
                           notif.read
-                            ? 'bg-white dark:bg-slate-850/50 border-slate-200/70 dark:border-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                            ? 'bg-white dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                             : 'bg-blue-50/60 dark:bg-blue-950/25 border-blue-200/80 dark:border-blue-900/60 shadow-xs hover:bg-blue-50 dark:hover:bg-blue-950/40'
                         }`}
                       >
@@ -379,7 +378,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 {/* Footer link to Shared With Me */}
-                <div className="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-850/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm">
+                <div className="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-slate-500 font-medium">Shared workspace activity</span>
                   <button
                     type="button"

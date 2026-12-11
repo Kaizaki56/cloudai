@@ -235,8 +235,11 @@ export const FileProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const openSharedFileRef = useRef<(fileId: string) => Promise<void>>(async () => {});
   const showShareRef = useRef(showShare);
   const showErrorRef = useRef(showError);
-  showShareRef.current = showShare;
-  showErrorRef.current = showError;
+
+  useEffect(() => {
+    showShareRef.current = showShare;
+    showErrorRef.current = showError;
+  }, [showShare, showError]);
 
   const userId = currentUser?.uid || userProfile?.uid;
 
@@ -324,7 +327,9 @@ export const FileProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [files, sharedFiles, showInfo, showError]);
 
-  openSharedFileRef.current = openSharedFile;
+  useEffect(() => {
+    openSharedFileRef.current = openSharedFile;
+  }, [openSharedFile]);
 
   // Realtime Firestore listeners when configured
   useEffect(() => {

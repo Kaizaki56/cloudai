@@ -123,7 +123,7 @@ export const AiAssistantModal: React.FC = () => {
         </div>
 
         {/* Feature Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 gap-1 overflow-x-auto text-xs font-semibold bg-slate-50/50 dark:bg-slate-850 no-scrollbar">
+        <div className="flex border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 gap-1 overflow-x-auto text-xs font-semibold bg-slate-50/50 dark:bg-slate-800/60 no-scrollbar">
           {[
             { id: 'summarize', label: 'Summarize', icon: FileText },
             { id: 'qna', label: 'Q&A', icon: HelpCircle },
@@ -275,7 +275,7 @@ export const AiAssistantModal: React.FC = () => {
                   className="flex-1 px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 >
                   <option value="">Select document...</option>
-                  {files.filter(f => f.id !== file.id).map(f => (
+                  {files.filter(f => !f.isDeleted && f.id !== file.id).map(f => (
                     <option key={f.id} value={f.id}>{f.name}</option>
                   ))}
                 </select>

@@ -36,6 +36,12 @@ import { FormattedAiText } from '@/components/common/FormattedAiText';
 
 type Message = { role: 'user' | 'ai'; text: string; ts: number };
 
+const createInitialMessages = (): Message[] => [{
+  role: 'ai',
+  text: 'Hello! I\'m CloudMind AI. Select a document from the dropdown to inspect its real contents, compare two files, or ask me about your storage and files.',
+  ts: Date.now()
+}];
+
 const getFileIcon = (category: string) => {
   switch (category) {
     case 'image':       return <ImageIcon className="w-4 h-4 text-violet-500" />;
@@ -60,12 +66,6 @@ export const AiAssistantPage: React.FC = () => {
 
   const storageKey = `cm_ai_chat_${userProfile?.uid || 'demo'}`;
 
-  const INITIAL_MESSAGES: Message[] = [{
-    role: 'ai',
-    text: 'Hello! I\'m CloudMind AI. Select a document from the dropdown to inspect its real contents, compare two files, or ask me about your storage and files.',
-    ts: Date.now()
-  }];
-
   const [messages, setMessages] = useState<Message[]>(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -74,7 +74,7 @@ export const AiAssistantPage: React.FC = () => {
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch {}
-    return INITIAL_MESSAGES;
+    return createInitialMessages();
   });
   const [isThinking, setIsThinking] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
@@ -98,7 +98,7 @@ export const AiAssistantPage: React.FC = () => {
     setMessages(prev => [...prev, { role, text, ts: Date.now() }]);
 
   const handleNewChat = () => {
-    setMessages(INITIAL_MESSAGES);
+    setMessages(createInitialMessages());
     setSelectedFileId('');
     setCompareFileId('');
     setPrompt('');

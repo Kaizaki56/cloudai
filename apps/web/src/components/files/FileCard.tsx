@@ -23,6 +23,7 @@ import { useFiles } from '@/context/FileContext';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { useNotifications } from '@/context/NotificationContext';
+import { triggerBrowserDownload } from '@/lib/downloadFile';
 
 interface FileCardProps {
   file: FileItem;
@@ -241,14 +242,10 @@ export const FileCard: React.FC<FileCardProps> = ({
 
   const handleDownload = async () => {
     try {
-      const url = await getFileDownloadUrl(file);
+      const url = await getFileDownloadUrl(file, false);
       if (!url) throw new Error('No download URL is available.');
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-      link.click();
-      showSuccess('Download started.');
+      await triggerBrowserDownload(url, file.name);
+      showSuccess(`Downloaded "${file.name}" to your device.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Could not download this file.';
       window.alert(`Download failed: ${message}`);
@@ -376,15 +373,15 @@ export const FileCard: React.FC<FileCardProps> = ({
       role="button"
       tabIndex={0}
       aria-label={`Open ${file.name}`}
-      className={`bg-white dark:bg-slate-900 border rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-200 hover:shadow-md cursor-pointer group flex flex-col justify-between relative shadow-2xs ${
+      className={`bg-white dark:bg-slate-900 border rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 transition-all duration-200 hover:shadow-md cursor-pointer group flex flex-col justify-between relative shadow-2xs ${
         isSelected
           ? 'border-blue-600 dark:border-blue-500 bg-blue-50/25 dark:bg-blue-950/20 ring-2 ring-blue-500/30'
           : 'border-slate-200/90 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/80'
       }`}
     >
       {/* Top icons bar */}
-      <div className="flex items-center justify-between mb-2.5 sm:mb-3" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           {onToggleSelect && (
             <button
               type="button"

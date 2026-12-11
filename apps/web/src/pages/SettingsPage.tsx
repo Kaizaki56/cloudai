@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Settings,
   User,
-  Shield,
-  Key,
   Database,
   Moon,
   Sun,
